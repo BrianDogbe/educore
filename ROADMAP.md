@@ -8,7 +8,7 @@ _Last updated: 2026-11-24_
 
 | # | Phase | Status |
 | --- | --- | --- |
-| 1 | Project foundation and architecture | **In progress** |
+| 1 | Project foundation and architecture | **Complete, awaiting owner sign-off** |
 | 2 | Database design and multi-tenancy | Not started |
 | 3 | Authentication and role-based permissions | Not started |
 | 4 | Institution registration and onboarding | Not started |
@@ -26,18 +26,17 @@ _Last updated: 2026-11-24_
 | Next.js 16 scaffold | Done | commit `e0d42df` `chore: initial Next.js 16 scaffold` |
 | Local Git repo, identity, `.gitattributes` (LF) | Done | commit `e0d42df` |
 | shadcn/ui setup, `cn`, Geist font fix, light/dark theme, shadcn CLI in devDependencies | Done | commit `46e2929` `feat(ui): set up shadcn/ui foundation with light/dark theme support` |
-| Design foundation (tokens, status colours, charts, typography, RTL, reduced motion, badge variants, `DESIGN.md`, `.impeccable/design.json`, `PRODUCT.md`) | Done, **not yet committed** | working tree (see below) |
-| Additional shadcn primitives (avatar, checkbox, dialog, dropdown-menu, select, sheet, sidebar, switch, table, tabs, textarea, tooltip) and `src/hooks/use-mobile.ts` | Done, **not yet committed** | working tree |
-| Continuity documentation (`PROJECT.md`, `ROADMAP.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `CLAUDE.md`) | Done 2026-11-24, not yet committed | working tree |
-| Architecture folder structure (approved 2026-11-24) | Done, **checks and commit pending** | `src/components/{shared,layout}`, `src/config`, `src/features`, `src/server`, `src/types` |
-| Foundation tidy-ups: `typecheck` script, EduCore root metadata via `src/config/site.ts` | Done, **checks and commit pending** | `package.json`, `src/app/layout.tsx` |
-| Phase 1 review and sign-off | Not started | — |
+| Design foundation (tokens, status colours, charts, typography, RTL, reduced motion, badge variants, `DESIGN.md`, `.impeccable/design.json`, `PRODUCT.md`) | Done | commit `f1889ea` `feat(design): add EduCore design foundation and shell primitives` |
+| Additional shadcn primitives (avatar, checkbox, dialog, dropdown-menu, select, sheet, sidebar, switch, table, tabs, textarea, tooltip) and `src/hooks/use-mobile.ts` | Done | commit `f1889ea` |
+| Continuity documentation (`PROJECT.md`, `ROADMAP.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `CLAUDE.md`) | Done | commit `7192d4f` `docs: add project continuity documentation` |
+| Architecture folder structure (approved 2026-11-24) | Done | commit `eb09855` `chore: establish architecture folder structure` |
+| Foundation tidy-ups: `typecheck` script, EduCore root metadata via `src/config/site.ts` | Done | commit `eb09855` |
+| Verification: `npm run typecheck`, `npm run lint`, `npm run build` | Passed 2026-11-24 (owner's machine) | `/` and `/_not-found` prerendered static |
+| Phase 1 review and sign-off | **Awaiting owner** | — |
 
-### Uncommitted work at the start of the 2026-11-24 session
+### Session note (2026-11-24)
 
-Modified (tracked): `components.json` (`rtl: true`), `src/app/globals.css` (EduCore tokens), `src/components/ui/badge.tsx` (success/warning/info variants, logical padding), `src/components/ui/button.tsx` (logical padding).
-
-Untracked: `DESIGN.md`, `PRODUCT.md`, `.impeccable/design.json`, `src/hooks/use-mobile.ts`, and the 12 shadcn primitives listed above.
+The design foundation had been built but not committed when this session began. It was committed as `f1889ea`, followed by `7192d4f` (docs) and `eb09855` (architecture). The working tree was clean afterwards.
 
 ### Still outstanding (deliberately deferred)
 
@@ -47,4 +46,4 @@ Untracked: `DESIGN.md`, `PRODUCT.md`, `.impeccable/design.json`, `src/hooks/use-
 
 ## Current task
 
-**Verify and commit the architecture folder structure** (`npm run typecheck`, `npm run lint`, `npm run build`), then **Phase 1 review and sign-off**. Nothing from Phase 2 onwards (database, auth, dashboards, modules) may be started until the owner approves Phase 1.
+**Phase 1 sign-off by the owner.** After approval, Phase 2 (Database design and multi-tenancy) begins with decisions D-020 (tenancy mechanism) and D-021 (database/ORM), agreed before any schema code is written.

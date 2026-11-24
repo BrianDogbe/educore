@@ -115,6 +115,6 @@ Approved and carried out 2026-11-24:
 2. Add `src/config/site.ts` (name, description) and use it in `src/app/layout.tsx` metadata to replace "Create Next App".
 3. Add `"typecheck": "tsc --noEmit"` to `package.json` scripts.
 4. Do **not** create route groups, `proxy.ts`, `server/db`, feature domains or institution-type terminology yet; they belong to later phases.
-5. Pending: owner runs `npm run typecheck`, `npm run lint` and `npm run build` (no shell was available to Claude in that session).
+5. Verified 2026-11-24: `npm run typecheck`, `npm run lint` and `npm run build` all pass. Committed as `eb09855`.
 
 Note for Phase 2: modules under `src/server` will use `import "server-only"`. Next.js resolves it internally; install the `server-only` package only if lint or type checks flag it.
