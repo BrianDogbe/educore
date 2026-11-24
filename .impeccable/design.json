@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-24T00:00:00Z",
+  "title": "Design System: EduCore",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Register Navy",
+        "canonical": "oklch(0.4 0.13 262)",
+        "tonalRamp": ["oklch(0.18 0.07 262)", "oklch(0.27 0.1 262)", "oklch(0.34 0.12 262)", "oklch(0.4 0.13 262)", "oklch(0.52 0.14 260)", "oklch(0.66 0.12 258)", "oklch(0.82 0.06 258)", "oklch(0.95 0.02 258)"]
+      },
+      "ring": { "role": "primary", "displayName": "Focus Blue", "canonical": "oklch(0.55 0.17 258)" },
+      "dark-primary": { "role": "primary", "displayName": "Night Blue", "canonical": "oklch(0.74 0.12 256)" },
+      "background": {
+        "role": "neutral",
+        "displayName": "Page",
+        "canonical": "oklch(0.985 0.004 262)",
+        "tonalRamp": ["oklch(0.165 0.022 264)", "oklch(0.21 0.035 264)", "oklch(0.3 0.03 264)", "oklch(0.49 0.025 264)", "oklch(0.63 0.025 262)", "oklch(0.905 0.012 262)", "oklch(0.955 0.008 262)", "oklch(0.985 0.004 262)"]
+      },
+      "foreground": { "role": "neutral", "displayName": "Ink", "canonical": "oklch(0.21 0.035 264)" },
+      "muted-foreground": { "role": "neutral", "displayName": "Quiet Ink", "canonical": "oklch(0.49 0.025 264)" },
+      "border": { "role": "neutral", "displayName": "Rule", "canonical": "oklch(0.905 0.012 262)" },
+      "input": { "role": "neutral", "displayName": "Field Edge", "canonical": "oklch(0.63 0.025 262)" },
+      "success": { "role": "secondary", "displayName": "Success", "canonical": "oklch(0.5 0.12 152)" },
+      "warning": { "role": "secondary", "displayName": "Warning", "canonical": "oklch(0.78 0.15 75)" },
+      "info": { "role": "secondary", "displayName": "Info", "canonical": "oklch(0.5 0.12 232)" },
+      "destructive": { "role": "secondary", "displayName": "Destructive", "canonical": "oklch(0.53 0.2 27)" }
+    },
+    "typographyMeta": {
+      "page-title": { "displayName": "Page title", "purpose": "One per screen." },
+      "section-title": { "displayName": "Section title", "purpose": "Card and panel headings." },
+      "body": { "displayName": "Body", "purpose": "Default for tables, forms and text." },
+      "label": { "displayName": "Label", "purpose": "Form labels, buttons, navigation." },
+      "caption": { "displayName": "Caption", "purpose": "Metadata, helper text, badges." },
+      "mono": { "displayName": "Mono", "purpose": "Codes and identifiers only." }
+    },
+    "shadows": [
+      { "name": "float", "value": "0 4px 16px -2px oklch(0.21 0.035 264 / 0.12), 0 1px 3px oklch(0.21 0.035 264 / 0.08)", "purpose": "Popovers, menus, dialogs and sheets only." }
+    ],
+    "motion": [
+      { "name": "state", "value": "150ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Hover, press and state colour changes." },
+      { "name": "overlay", "value": "200ms ease-out", "purpose": "Dialog, sheet and menu entrances; instant under prefers-reduced-motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action on a screen or form.",
+      "html": "<button class=\"ds-btn-primary\">Save attendance</button>",
+      "css": ".ds-btn-primary { height: 32px; padding: 0 10px; border: 1px solid transparent; border-radius: 8px; background: var(--primary, oklch(0.4 0.13 262)); color: var(--primary-foreground, oklch(0.985 0.005 262)); font: 500 14px/1 Geist, system-ui, sans-serif; cursor: pointer; transition: background 150ms cubic-bezier(0.16,1,0.3,1); } .ds-btn-primary:hover { background: color-mix(in oklch, var(--primary, oklch(0.4 0.13 262)) 85%, white); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, oklch(0.55 0.17 258)) 50%, transparent); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action beside a primary button.",
+      "html": "<button class=\"ds-btn-outline\">Cancel</button>",
+      "css": ".ds-btn-outline { height: 32px; padding: 0 10px; border: 1px solid var(--border, oklch(0.905 0.012 262)); border-radius: 8px; background: var(--card, #fff); color: var(--foreground, oklch(0.21 0.035 264)); font: 500 14px/1 Geist, system-ui, sans-serif; cursor: pointer; transition: background 150ms; } .ds-btn-outline:hover { background: var(--muted, oklch(0.955 0.008 262)); } .ds-btn-outline:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, oklch(0.55 0.17 258)) 50%, transparent); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Single-line field with a visible label.",
+      "html": "<label class=\"ds-field\"><span>Admission number</span><input class=\"ds-input\" placeholder=\"e.g. ADM-0001\" /></label>",
+      "css": ".ds-field { display: grid; gap: 6px; font: 500 14px/1.25 Geist, system-ui, sans-serif; color: var(--foreground, oklch(0.21 0.035 264)); } .ds-input { height: 32px; padding: 4px 10px; border: 1px solid var(--input, oklch(0.63 0.025 262)); border-radius: 8px; background: transparent; font: 400 14px Geist, system-ui, sans-serif; color: inherit; } .ds-input::placeholder { color: var(--muted-foreground, oklch(0.49 0.025 264)); } .ds-input:focus-visible { outline: none; border-color: var(--ring, oklch(0.55 0.17 258)); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring, oklch(0.55 0.17 258)) 50%, transparent); }"
+    },
+    {
+      "name": "Status Badges",
+      "kind": "chip",
+      "refersTo": "badge-success",
+      "description": "Labelled status pills; colour never stands alone.",
+      "html": "<span class=\"ds-badge ds-badge-success\">Paid</span> <span class=\"ds-badge ds-badge-warning\">Pending</span> <span class=\"ds-badge ds-badge-destructive\">Overdue</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; height: 20px; padding: 2px 8px; border-radius: 9999px; font: 500 12px/1 Geist, system-ui, sans-serif; } .ds-badge-success { background: color-mix(in oklch, var(--success, oklch(0.5 0.12 152)) 10%, transparent); color: var(--success, oklch(0.5 0.12 152)); } .ds-badge-warning { background: color-mix(in oklch, var(--warning, oklch(0.78 0.15 75)) 20%, transparent); color: var(--warning-foreground, oklch(0.27 0.06 60)); } .ds-badge-destructive { background: color-mix(in oklch, var(--destructive, oklch(0.53 0.2 27)) 10%, transparent); color: var(--destructive, oklch(0.53 0.2 27)); }"
+    },
+    {
+      "name": "Sidebar Item",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Navigation row; active row uses the accent fill.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item is-active\" href=\"#\">Attendance</a><a class=\"ds-nav-item\" href=\"#\">Fees</a></nav>",
+      "css": ".ds-nav { display: grid; gap: 2px; width: 220px; padding: 8px; background: var(--sidebar, oklch(0.975 0.006 262)); } .ds-nav-item { display: flex; align-items: center; height: 32px; padding: 0 8px; border-radius: 6.4px; font: 500 14px Geist, system-ui, sans-serif; color: var(--sidebar-foreground, oklch(0.21 0.035 264)); text-decoration: none; } .ds-nav-item:hover { background: var(--sidebar-accent, oklch(0.935 0.02 262)); } .ds-nav-item.is-active { background: var(--accent, oklch(0.94 0.022 258)); color: var(--accent-foreground, oklch(0.3 0.09 262)); } .ds-nav-item:focus-visible { outline: 2px solid var(--ring, oklch(0.55 0.17 258)); outline-offset: -2px; }"
+    },
+    {
+      "name": "Record Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Flat white container for records and forms.",
+      "html": "<section class=\"ds-card\"><h3>Section title</h3><p>Body text sits in Ink at 14px.</p></section>",
+      "css": ".ds-card { padding: 16px; border: 1px solid var(--border, oklch(0.905 0.012 262)); border-radius: 8px; background: var(--card, #fff); color: var(--card-foreground, oklch(0.21 0.035 264)); font: 400 14px/1.45 Geist, system-ui, sans-serif; } .ds-card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Well-Kept Register",
+    "overview": "EduCore is the system of record for an institution: attendance, marks, fees, admissions. The visual world borrows from the best institutional paperwork: a clean ruled page, one confident ink colour, and nothing on the sheet that does not carry information. People use it under fluorescent office light on older monitors, in a classroom between lessons, and on a budget phone on slow data. The interface earns trust by being exact, quiet and the same everywhere.\n\nThe identity is carried by a single navy-blue ink and a faint navy tint in every neutral, not by illustration, gradients or decoration. Geist sets every word. Lucide is the only icon set. The same system serves a primary/basic school, a secondary/high school and a college/university without looking like any one of them.",
+    "keyCharacteristics": [
+      "One brand ink (navy-blue) for actions, selection and focus; everything else is tinted neutral.",
+      "Status colour is semantic and always labelled: success, warning, info, destructive.",
+      "Dense but breathable: compact 32px controls, 14px body text, tabular numerals.",
+      "Light and dark themes are equal citizens; dark is a deep navy night, not neutral black.",
+      "Direction-agnostic: every layout uses start/end, never left/right."
+    ],
+    "rules": [
+      { "name": "The One Ink Rule", "body": "Navy-blue is the only brand colour. No second accent, no gradients, no coloured section backgrounds.", "section": "colors" },
+      { "name": "The Label-Always Rule", "body": "Colour never carries meaning alone. A status badge always has a word; an overdue row has the word \"Overdue\", not just red.", "section": "colors" },
+      { "name": "The Aligned Figures Rule", "body": "Tables, <time> and any element marked data-numeric use tabular numerals so marks, fees and dates line up in columns.", "section": "typography" },
+      { "name": "The No Costume Rule", "body": "Geist Mono is for codes and identifiers (admission numbers, receipt references), never for decoration.", "section": "typography" },
+      { "name": "The Flat Page Rule", "body": "If it does not float above other content, it does not cast a shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do use the semantic tokens (bg-primary, text-muted-foreground, bg-success/10) and never raw Tailwind palette colours such as bg-blue-600 or text-zinc-500.",
+      "Do keep tier-specific vocabulary out of shared components: labels such as class/form/grade, faculty/department or term/semester come from institution configuration, so one component serves primary/basic schools, secondary/high schools and colleges/universities.",
+      "Do test every new screen in light, dark, RTL and at 360px width.",
+      "Do keep payload light: Lucide icons tree-shaken per import, no decorative images, no extra font families."
+    ],
+    "donts": [
+      "Don't make it look childish or like a generic school website: no crayon colours, mascots, cartoon empty states or playful display fonts.",
+      "Don't use gradient text, glass or blur effects, or coloured side-stripe borders on cards and alerts.",
+      "Don't use left/right, pl/pr, ml/mr or text-left/text-right in layout code.",
+      "Don't rely on colour alone for status, and don't reuse chart colours to mean status.",
+      "Don't invent institutions, people, results or metrics in UI copy or demo content; synthetic data must be labelled."
+    ]
+  }
+}
