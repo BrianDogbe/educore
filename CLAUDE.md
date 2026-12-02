@@ -12,7 +12,8 @@ EduCore is a multi-tenant school management SaaS for **three** institution categ
 
 ## Working rules
 
-- Work only within the current approved phase. Do not start the next major task without the owner's approval.
+- The full interface exists on sample data (D-026). Refine screens freely when asked; do not start backend work (database, auth, payments) without the owner's approval.
+- Sample data must stay clearly labelled and deterministic (no `Math.random()` or current time in render).
 - Explain intended significant changes before making them. Afterwards, report exactly what changed, what was tested and what remains.
 - Preserve existing working code, dependencies and design decisions. Never re-scaffold.
 - Keep reusable components free of tier-specific terminology (see D-004).

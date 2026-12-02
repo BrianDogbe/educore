@@ -1,6 +1,6 @@
 # EduCore Architecture
 
-_Status: §3 was approved on 2026-11-24 (D-018, D-019). The Phase-1 folders exist; folders tagged with a later phase are created when that phase starts._
+_Status: §3 was approved on 2026-11-24 (D-018, D-019). Since D-026 the full interface exists on sample data; §7 describes what was built._
 
 ## 1. Current structure (as built)
 
@@ -118,3 +118,33 @@ Approved and carried out 2026-11-24:
 5. Verified 2026-11-24: `npm run typecheck`, `npm run lint` and `npm run build` all pass. Committed as `eb09855`.
 
 Note for Phase 2: modules under `src/server` will use `import "server-only"`. Next.js resolves it internally; install the `server-only` package only if lint or type checks flag it.
+
+## 7. Interface build on sample data (D-026, 2026-11-24)
+
+```
+src/
+├─ app/
+│  ├─ page.tsx                     public homepage
+│  ├─ (auth)/                      layout + sign-in, register
+│  └─ (workspace)/                 layout = provider + sidebar + header
+│     ├─ _components/              app-sidebar, app-header (workspace chrome)
+│     └─ dashboard, students, staff, classes, departments, subjects,
+│        timetable, attendance, exams, results, assignments, fees,
+│        expenses, library, transport, communication, events, settings
+│        (each page.tsx only sets metadata and renders its feature view)
+├─ components/shared/              logo, page-header, stat-grid, status-badge,
+│                                  data-table, bar-chart (+ meter), field, person, empty-state
+├─ components/theme/theme-toggle   light / dark / system menu
+├─ config/institution-types.ts     3 categories, terminology, grading scheme
+├─ config/modules.ts               module registry (routes, sections, labels)
+├─ features/<domain>/<name>-view.tsx   one client view per screen
+├─ features/institutions/          InstitutionProvider (active sample institution),
+│                                  switcher, useLookups
+└─ lib/                            format (money/dates, hydration-safe), grading,
+                                   sample-data (deterministic generator)
+```
+
+- **Terminology:** every screen reads labels from `useInstitution().terms`; no tier words are hard-coded in shared components.
+- **Sample data:** generated deterministically from `lib/sample-data/specs.ts`. There is no `Math.random()` or current time, as Cache Components prerendering requires, and server and client output is identical.
+- **Workspace chrome** lives in `app/(workspace)/_components` because it depends on the institution context. `components/layout` is kept for future context-free layout primitives.
+- **Moving to a real backend:** replace `useInstitution().data` reads in each view with server queries from `features/<domain>/server/`, passing results into the existing views.

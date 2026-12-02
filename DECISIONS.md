@@ -14,7 +14,7 @@ Status: **Accepted** (binding), **Proposed** (awaiting approval), **Open** (to d
 
 **D-004 Configurable terminology (Accepted).** Reusable components never hard-code tier-specific words (class, form, grade, faculty, semester, term, and so on). Labels and academic structure come from institution-type configuration.
 
-**D-005 Staged delivery (Accepted).** The project follows the 10 phases in `ROADMAP.md`. A business module is not started before its phase, and each phase needs owner approval before the next one starts.
+**D-005 Staged delivery (Superseded by D-026).** The project follows the 10 phases in `ROADMAP.md`. A business module is not started before its phase, and each phase needs owner approval before the next one starts.
 
 **D-006 Ghana-first payments, later (Accepted).** GHS currency, Paystack and mobile money are considered in Phase 8 (Finance), not before.
 
@@ -43,6 +43,10 @@ Status: **Accepted** (binding), **Proposed** (awaiting approval), **Open** (to d
 **D-018 Feature-based structure (Accepted 2026-11-24).** Routes stay thin in `src/app`; business logic lives in `src/features/<domain>`; server-only infrastructure in `src/server`. See `ARCHITECTURE.md`.
 
 **D-019 Server-only data access layer (Accepted 2026-11-24).** All database, session and secret access goes through server-only modules (`import "server-only"`), following the Next 16 Data Access Layer guidance. Client components never import from `src/server`.
+
+**D-026 Full interface first, on sample data (Accepted 2026-11-24, supersedes D-005).** The owner chose to build the whole website at once rather than phase by phase, then refine parts later. Every screen exists now and runs on generated, clearly labelled sample data (`src/lib/sample-data`). No database, authentication or payments are connected yet. A viewer can switch between a sample basic school, secondary school and university college to see terminology and structure change. Backend work (database, tenancy, auth, payments) is still to be done and will replace the sample data screen by screen.
+
+**D-027 Workspace URLs have no tenant segment yet (Accepted 2026-11-24).** Workspace routes are `/dashboard`, `/students` and so on. A tenant segment or subdomain is added when D-022 is decided.
 
 ## Open decisions
 

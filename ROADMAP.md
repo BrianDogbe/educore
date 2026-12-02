@@ -8,8 +8,8 @@ _Last updated: 2026-11-24_
 
 | # | Phase | Status |
 | --- | --- | --- |
-| 1 | Project foundation and architecture | **Complete, awaiting owner sign-off** |
-| 2 | Database design and multi-tenancy | Not started |
+| 1 | Project foundation and architecture | **Complete** (signed off 2026-11-24) |
+| 2 | Database design and multi-tenancy | **In progress** |
 | 3 | Authentication and role-based permissions | Not started |
 | 4 | Institution registration and onboarding | Not started |
 | 5 | Dashboards and application shell | Not started |
@@ -32,7 +32,7 @@ _Last updated: 2026-11-24_
 | Architecture folder structure (approved 2026-11-24) | Done | commit `eb09855` `chore: establish architecture folder structure` |
 | Foundation tidy-ups: `typecheck` script, EduCore root metadata via `src/config/site.ts` | Done | commit `eb09855` |
 | Verification: `npm run typecheck`, `npm run lint`, `npm run build` | Passed 2026-11-24 (owner's machine) | `/` and `/_not-found` prerendered static |
-| Phase 1 review and sign-off | **Awaiting owner** | — |
+| Phase 1 review and sign-off | Signed off by owner 2026-11-24 | — |
 
 ### Session note (2026-11-24)
 
@@ -44,6 +44,27 @@ The design foundation had been built but not committed when this session began. 
 - `README.md` is still the create-next-app default.
 - Default `public/*.svg` scaffold assets are unused and can be removed with the homepage.
 
+## Change of approach (2026-11-24)
+
+The owner decided to build the **entire website at once** and refine parts later (D-026), instead of continuing phase by phase. The phases below remain the checklist of what the product needs; their status now reflects that.
+
+| Area | Interface (sample data) | Real backend |
+| --- | --- | --- |
+| Public homepage, sign-in, institution registration | Built | Not connected |
+| App shell: sidebar, header, theme switch, sample institution switcher | Built | — |
+| Dashboard | Built | Not connected |
+| Students, staff | Built (list, filters, profile, add) | Not connected |
+| Classes, departments, subjects, timetable, attendance | Built | Not connected |
+| Examinations, results and report cards, assignments | Built | Not connected |
+| Fees, invoices, payments, expenses | Built (record payment, approvals) | Not connected; Paystack / mobile money not started |
+| Library, transport, communication, events | Built | Not connected; SMS/email not started |
+| Settings: profile, academic calendar, grading, terminology, modules, roles | Built | Not connected |
+| Database and multi-tenancy (Phase 2 decisions D-020 to D-022) | — | Not started; proposal awaiting owner answers |
+| Authentication and permissions | — | Not started |
+| Testing, security review, deployment | — | Not started |
+
+Known limitations of the interface build: changes made on screen are kept only until the page is left; the sample "today" is fixed at 24 Nov 2026; unused scaffold images in `public/` can be deleted.
+
 ## Current task
 
-**Phase 1 sign-off by the owner.** After approval, Phase 2 (Database design and multi-tenancy) begins with decisions D-020 (tenancy mechanism) and D-021 (database/ORM), agreed before any schema code is written.
+**Owner review of the full interface** (`npm run dev`, then http://localhost:3000). Collect changes, then decide whether to refine the interface further or start the backend (database, auth) using the Phase 2 proposal.
