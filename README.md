@@ -8,7 +8,14 @@ Status: the full interface is built and runs on realistic sample data. The backe
 
 Screenshots
 
-Coming soon.
+<img width="1700" height="892" alt="educore-1-landing" src="https://github.com/user-attachments/assets/66aaf698-60e4-435e-ab05-9b04675a8b2a" />
+<img width="1919" height="839" alt="educore-2-dashboard-secondary" src="https://github.com/user-attachments/assets/fa3e6888-540b-42e1-878c-4bc178b04703" />
+<img width="1406" height="897" alt="educore-3-register-wizard" src="https://github.com/user-attachments/assets/086dbfb5-458c-4c28-81a9-42ccfe95d7dc" />
+<img width="1919" height="831" alt="educore-4-courses-university" src="https://github.com/user-attachments/assets/7f973e12-e312-41aa-a523-8f368f2a21ed" />
+<img width="1919" height="830" alt="educore-5-examinations-university" src="https://github.com/user-attachments/assets/7a93961c-e99a-48d8-b8c5-c277ed0e2091" />
+<img width="1919" height="833" alt="educore-6-sections-basic-school" src="https://github.com/user-attachments/assets/44797268-f7b0-4e13-b127-2912e06116be" />
+
+
 
 Features (interface)
 Area	What it covers
