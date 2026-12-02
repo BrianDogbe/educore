@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+EduCore
 
-## Getting Started
+A multi-tenant school management platform for primary schools, high schools and universities.
 
-First, run the development server:
+One platform runs many independent institutions at the same time. Each institution has its own students, staff, academic structure, finances, branding and settings, and its data is kept separate from every other institution.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Status: the full interface is built and runs on realistic sample data. The backend (database, multi-tenancy, authentication) is the next phase. See ROADMAP.md.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Screenshots
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Coming soon.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Features (interface)
+Area	What it covers
+Onboarding	Sign-in, and a step-by-step wizard to register a new institution
+Dashboard	Key figures for the institution at a glance
+People	Students (list, filters, profiles, add student) and staff
+Academics	Classes, departments, subjects and timetables
+Assessment	Examinations, results and report cards, assignments
+Attendance	Daily registers
+Finance	Fees, invoices, payments and expenses, with approvals
+Operations	Library, transport, communication and events
+Settings	Institution profile, academic calendar, grading, terminology, modules and roles
 
-## Learn More
+A sample institution switcher lets you see how the same screens adapt to a basic school, a senior high school or a university.
 
-To learn more about Next.js, take a look at the following resources:
+What makes it different
+One system for every tier. Primary, secondary and tertiary institutions use the same codebase. Terminology (classes and forms vs faculties and semesters) comes from configuration, never hard-coded text.
+Built for real conditions. Designed for budget phones on slow mobile data and for older office PCs, with light pages and few heavy dependencies.
+Accessible and international. Targets WCAG 2.2 AA, supports light and dark themes, and uses logical (start/end) layout so right-to-left languages work.
+Ghana first. Cedis (GHS), Paystack and Mobile Money are planned for the finance phase.
+Tech stack
+Next.js 16 (App Router, Cache Components) and React 19
+TypeScript (strict)
+Tailwind CSS v4 and shadcn/ui (Radix), with Lucide icons and the Geist font
+Planned: PostgreSQL with Prisma
+Getting started
+bash
+npm install
+npm run dev      # http://localhost:3000
+Command	What it does
+npm run dev	Start the development server
+npm run build	Production build
+npm run lint	ESLint
+npm run typecheck	TypeScript check
+Project documents
+File	Contents
+PRODUCT.md	Users, positioning and product principles
+PROJECT.md	Scope and objectives
+ARCHITECTURE.md	Technical architecture and folder structure
+DESIGN.md	Design system and tokens
+DECISIONS.md	Decision log
+ROADMAP.md	Phases, progress and next steps
+Roadmap
+[x] Project foundation, architecture and design system
+[x] Full interface with sample data
+[ ] Database design and multi-tenancy
+[ ] Authentication and role-based permissions
+[ ] Connect every module to the backend
+[ ] Payments (Paystack, Mobile Money)
+[ ] Testing, security review and deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built by Brian Dela Dogbe.
