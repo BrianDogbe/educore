@@ -1,4 +1,4 @@
-EduCore
+# EduCore
 
 A multi-tenant school management platform for primary schools, high schools and universities.
 
